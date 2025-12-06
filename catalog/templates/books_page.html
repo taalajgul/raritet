@@ -1,0 +1,18 @@
+<h1>Книги</h1>
+
+
+<ol>
+    {% for i in books %}
+        <li><h1>{{ i.title }}</h1><h2>Rating:{{i.rating}}</h2></li>
+        <img 
+        src="{{i.cover_url}}" 
+        alt="cover"
+        width="300"
+        height="400">
+        <br>
+        <h3><a href="{{i.wiki_url}}" >for more click here</a></h3>
+        <hr>
+    {% empty %}  
+    <b>Список имен  пустой</b> 
+    {% endfor %}
+</ol>

@@ -1,0 +1,29 @@
+<h1>Movies</h1>
+
+<!-- * если рейтинг *больше 8* → написать *"(хороший фильм)"*
+* если рейтинг *больше 6 и меньше или равно 8* → *"(пойдет на вечерок)"*
+* если рейтинг *меньше или равно 6 и больше 3* → *"(настолько плохо, что даже хорошо)"*
+* если рейтинг *меньше или равно 3* → *"(говнофильм)"* -->
+
+{% for i in movies %}
+        <h1>{{ i.title }}</h1>
+        {% if i.rating > 8.0 %}  
+            <h2>Rating:{{i.rating}}(хороший фильм)</h2>
+        {% elif i.rating > 6.0 and i.rating < 8.0 %}
+            <h2>Rating:{{i.rating}}(пойдет на вечерок)</h2>
+        {% elif i.rating > 3.0 and i.rating < 6.0%}
+            <h2>Rating:{{i.rating}}(настолько плохо,что даже хорошо)</h2>
+        {% elif i.rating < 3.0%}
+            <h2>Rating:{{i.rating}}(говнофильм)</h2>
+        {% endif %}
+        <img 
+        src="{{i.cover_url}}" 
+        alt="cover"
+        width="300"
+        height="400">
+        <br>
+        <h3><a href="{{i.wiki_url}}" >for more click here</a></h3>
+        <hr>
+{% empty %}  
+    <b>Список имен  пустой</b> 
+{% endfor %}
